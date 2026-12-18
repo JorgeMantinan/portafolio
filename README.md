@@ -1,5 +1,13 @@
 # Portafolio
 
+> 🇬🇧 [English](README.en.md) · 🇪🇸 Español
+
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-publicada-2ea44f)](https://jorgemantinan.github.io/portafolio/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/es/docs/Web/HTML)
+[![CSS GRID](https://img.shields.io/badge/CSS-GRID-264DE4)](https://css-tricks.com/snippets/css/complete-guide-grid/)
+[![Sass](https://img.shields.io/badge/Sass-CC6699?logo=sass&logoColor=white)](https://sass-lang.com/)
+[![Bootstrap 5.0.2](https://img.shields.io/badge/Bootstrap-5.0.2-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+
 Portafolio web personal de **Jorge Mantiñán**, publicado en GitHub Pages en
 <https://jorgemantinan.github.io/portafolio/>. Una sola página estática
 (HTML + CSS GRID + Sass + jQuery) que funciona como mi web de presentación —
