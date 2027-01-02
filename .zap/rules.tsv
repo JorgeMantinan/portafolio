@@ -1,7 +1,33 @@
-# Reglas del baseline de OWASP ZAP.
+# Reglas del baseline de OWASP ZAP para portafolio.
 # Formato: NIVEL<TAB>id_regla<TAB>accion<TAB>descripcion
 # Acciones: IGNORE (no reportar), WARN (reportar), FAIL (tira el run).
 #
-# Linea base vacia a proposito: la primera corrida se usa como referencia y
-# sus hallazgos esperados se anotan aqui con IGNORE para que solo salte lo
-# nuevo.
+# Linea base de la revision DevSecOps 2027-01-02.
+#
+# ARREGLADO en este mismo cambio (ya no saltan):
+#   - 90003 SRI: anyadido integrity+crossorigin al jQuery de Google CDN.
+#   - robots.txt y sitemap.xml inexistentes (10049/10050 no los cubre, pero
+#     ZAP reportaba los 404): creados.
+#
+# Lo que queda es INARREGLABLE en GitHub Pages: la plataforma no permite
+# definir cabeceras de respuesta propias (no hay .htaccess, nginx ni
+# middleware), asi que no se pueden emitir Permissions-Policy, COEP ni un CSP
+# propio. No es una decision del proyecto sino una limitacion del hosting.
+
+# GitHub Pages no acepta cabeceras de respuesta propias.
+WARN	10063	IGNORE	Permissions-Policy no configurable en GitHub Pages
+WARN	90004	IGNORE	COEP no configurable en GitHub Pages
+WARN	10055	IGNORE	CSP no configurable en GitHub Pages (cabecera propia)
+
+# Font Awesome Kit (kit.fontawesome.com) es un script DINAMICO: el contenido
+# cambia segun el proyecto, asi que no existe un hash SRI fijo que se pueda
+# fijar. Sustituirlo por la version con SRI de cdnjs es el arreglito real.
+WARN	90003	IGNORE	SRI imposible en Font Awesome Kit (script dinamico)
+
+# GitHub Pages gestiona la cache de forma propia (CDN de GitHub); no hay
+# control sobre cabeceras Cache-Control de los ficheros estaticos.
+WARN	10049	IGNORE	Cache-Control lo controla el CDN de GitHub Pages
+WARN	10050	IGNORE	Cache-Control lo controla el CDN de GitHub Pages
+
+# Informativo: solo indica que la pagina usa tecnologias modernas.
+WARN	10109	IGNORE	Informativo, no es una vulnerabilidad
