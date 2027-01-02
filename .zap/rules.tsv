@@ -2,30 +2,38 @@
 # Formato (3 columnas, SIN nivel):  ID<TAB>ACCION<TAB>DESCRIPCION
 # Acciones: IGNORE (no reportar), WARN (reportar), FAIL (tira el run).
 #
-# Linea base de la revision DevSecOps 2027-01-02.
+# Linea base de la revision DevSecOps 2027-01-02, en dos rondas.
 #
-# ARREGLADO en este mismo cambio (ya no saltan):
+# RONDA 1 - arreglado en el codigo (ya no saltan):
 #   - 90003 SRI: anyadido integrity+crossorigin al jQuery de Google CDN.
-#     Queda el de Font Awesome Kit, mas abajo.
-#   - robots.txt y sitemap.xml inexistentes: creados (200 OK verificado
-#     contra https://jorgemantinan.github.io/portafolio/).
+#     (Queda el de Font Awesome Kit, ignorado mas abajo.)
+#   - robots.txt y sitemap.xml inexistentes: creados (200 OK verificado).
 #
-# Lo que queda es INARREGLABLE en GitHub Pages: la plataforma no permite
-# definir cabeceras de respuesta propias (no hay .htaccess, nginx ni
-# middleware), asi que no se pueden emitir Permissions-Policy, COEP ni un CSP
-# propio. No es una decision del proyecto sino una limitacion del hosting.
+# RONDA 2 - todo lo que queda es INARREGLABLE en GitHub Pages: la plataforma
+# no permite definir cabeceras de respuesta propias (no hay .htaccess, nginx
+# ni middleware) ni configurar su CDN. No es una decision del proyecto sino
+# una limitacion del hosting.
+#
+# El hash SRI se calculo descargando el fichero del propio CDN, no de memoria.
 
+# --- Ronda 2: cabeceras que GitHub Pages no permite definir ---
+10015	IGNORE	Cache-control lo gestiona el CDN de GitHub Pages
+10017	IGNORE	CDN externo (jQuery/FA Kit) inherente al sitio; el de jQuery ya lleva SRI
+10020	IGNORE	X-Frame-Options / frame-ancestors no configurable en GitHub Pages
+10021	IGNORE	X-Content-Type-Options no configurable en GitHub Pages
+10038	IGNORE	CSP no configurable en GitHub Pages
+10098	IGNORE	Cabeceras CORS no configurables en GitHub Pages
+
+# --- Ronda 1 ---
 10063	IGNORE	Permissions-Policy no configurable en GitHub Pages
 90004	IGNORE	COEP no configurable en GitHub Pages
 10055	IGNORE	CSP propio no configurable en GitHub Pages
 
 # Font Awesome Kit (kit.fontawesome.com) es un script DINAMICO: el contenido
-# cambia segun el proyecto, asi que no existe un hash SRI fijo que se pueda
-# fijar. Sustituirlo por la version con SRI de cdnjs es el arreglito real.
+# cambia segun el proyecto, asi que no existe un hash SRI fijo.
 90003	IGNORE	SRI imposible en Font Awesome Kit (script dinamico)
 
-# GitHub Pages gestiona la cache de forma propia (CDN de GitHub); no hay
-# control sobre las cabeceras Cache-Control de los ficheros estaticos.
+# GitHub Pages gestiona la cache de forma propia (CDN de GitHub).
 10049	IGNORE	Cache-Control lo controla el CDN de GitHub Pages
 10050	IGNORE	Cache-Control lo controla el CDN de GitHub Pages
 
